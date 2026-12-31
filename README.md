@@ -1,28 +1,25 @@
 # Repo Self-Learning Guide Builder
 
-A reusable Antigravity skill that creates a **complete** `self-learning-guide/` for the local project. It inspects the actual codebase and writes a prerequisite-aware course that teaches the existing architecture, important components, and end-to-end execution flows.
+An Antigravity skill that turns a cloned repository into a step-by-step course in `self-learning-guide/`, so a beginner can understand the existing code.
+
+Teaching style inspired by [business-management](https://github.com/Soumo31428/business-management/tree/main/self-learning-guide).
 
 ## Install on Windows
 
-1. Extract this package.
-2. Copy the package contents into:
+1. Copy this whole folder to `%USERPROFILE%\.gemini\config\skills\repo-self-learning-guide\`
+   (or, for one project, `.agents/skills/repo-self-learning-guide/`).
+2. Check that `SKILL.md` is directly inside it.
+3. Reload Antigravity, open the cloned project and invoke the skill.
 
-   `%USERPROFILE%\.gemini\config\skills\repo-self-learning-guide\`
+## Use
 
-3. Confirm `SKILL.md` is directly inside that folder.
-4. Reload Antigravity if needed.
-5. Open a project directory and invoke `/repo-self-learning-guide`.
+- `/repo-self-learning-guide I know basic Python. Create the guide for this project.`
+- `next lesson`
+- `check my explanation: ...`
+- `Create the complete guide (full mode).`
 
-For a workspace-only installation, put the skill folder inside `.agents/skills/repo-self-learning-guide/` in the target project.
+## Verify a guide
 
-## Example command
+    python <skill-folder>/scripts/check_guide.py --root <project-folder>
 
-`/repo-self-learning-guide Create the complete self-learning guide for this local project in ./self-learning-guide/. Inspect the real code, create the prerequisite-aware module sequence, fully write every lesson, and validate all source references. Use the named style reference in SKILL.md only; do not fetch external references. Do not leave planned lessons or placeholders. Do not install dependencies, execute project code, inspect secrets, or modify application files. Preserve existing guide content.`
-
-## Design
-
-- Complete guide generation is the default, not staged generation.
-- A compact local inventory and targeted source inspection reduce unnecessary model context.
-- Course order and module count adapt to the size, stack, and workflows of the project.
-- Every lesson is practical and grounded in verified local source, symbols, and tests.
-- The guide documents existing code rather than requiring a from-scratch rebuild.
+It checks copied snippets, relative links and lesson sections. It does not check that the explanations are correct.

@@ -93,8 +93,8 @@ def read_excerpt(path: Path, max_chars: int) -> str | None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=".", help="Repository root (default: current directory)")
-    parser.add_argument("--max-depth", type=int, default=3, help="Maximum directory depth to inventory")
-    parser.add_argument("--max-files", type=int, default=180, help="Maximum file paths in output")
+    parser.add_argument("--max-depth", type=int, default=6, help="Maximum directory depth to inventory")
+    parser.add_argument("--max-files", type=int, default=300, help="Maximum file paths in output")
     parser.add_argument("--excerpt-chars", type=int, default=1600, help="Maximum characters per key-doc excerpt")
     args = parser.parse_args()
 
