@@ -4,7 +4,7 @@ description: Creates or updates a repository-specific self-learning-guide/ insid
 compatibility: Designed for Google Antigravity IDE and compatible Agent Skills clients. Uses repository file-reading tools and optional Python standard-library scripts; no external packages are required for the helper scripts.
 metadata:
   version: "1.0.0"
-  author: "OpenAI"
+  author: "Soumo31428"
 ---
 
 # Repository Self-Learning Guide Generator
