@@ -1,78 +1,131 @@
 ---
 name: repo-self-learning-guide
-description: Builds a complete, project-specific self-learning course for the local codebase in self-learning-guide/. Use when the user wants to understand, study, debug, or contribute to an unfamiliar project.
+description: Creates or updates an ordered, beginner-friendly self-learning course for an existing software repository in self-learning-guide/. It adapts the module sequencing, course map, checklist, and lesson rhythm of the Business Management self-learning guide to the actual project. Use when a user wants to understand, learn, onboard to, or generate a course for a codebase.
 ---
 
-# Repository Self-Learning Guide
+# Repository Self-Learning Guide Builder
 
 ## Goal
 
-Create a **complete, usable self-learning course** in `self-learning-guide/` for the project in the current workspace. Teach how the existing code actually works, based on its source files, configuration, tests, and end-to-end flows. Do not make a from-scratch rebuild course unless requested.
+Create a project-specific course inside `<repository-root>/self-learning-guide/` that helps a learner understand the **existing codebase** from foundations to end-to-end behavior. Use the teaching structure of this reference guide, not its application content:
 
-## Style reference and code syntax example
+- Style reference: https://github.com/Soumo31428/business-management/tree/main/self-learning-guide
+- Course index example: https://github.com/Soumo31428/business-management/blob/main/self-learning-guide/README.md
 
-- **Style reference:** Business Management self-learning guide.
-- **Code syntax example:** Business Management self-learning guide.
+The reference guide sequences concepts into numbered parts, uses a course map and progress checklist, and repeats a beginner-friendly lesson rhythm: Read, Do, Check, Line by line, If it didn't work, Quiz. Reinterpret that rhythm for the current repository. Do not copy its business logic, explanations, code, file contents, or lesson titles.
 
-Use these names only. Do not include repository links, fetch external reference material, or reproduce its project-specific content. Apply its ordered, hands-on course style while deriving all technical content from the local project.
+## Default behavior
 
-## Required workflow
+- Treat the current workspace root as the target repository unless the user specifies another path.
+- Use the exact output folder name `self-learning-guide/`.
+- Teach the code that exists. Do not turn the course into a from-scratch rebuild unless the user explicitly asks for a build-along course.
+- Optimize for low token use: inspect compact inventories first, read only relevant source slices, save findings to files, and do not re-analyze completed modules without a reason.
+- Do not install dependencies, start services, run migrations, execute project code, make network calls, or edit application files. The guide is documentation-only by default. You may run the read-only inventory script bundled with this skill. Run tests or other project commands only when the user explicitly authorizes it.
+- Do not overwrite existing guide files blindly. Inspect them first, preserve valid user edits, and update only stale or missing content. If there is an unrelated existing `self-learning-guide/`, explain the conflict in a short report and avoid destructive changes.
 
-1. **Locate and inventory the project.** Identify the correct workspace root, whether or not it is a Git repository. Inspect its README, manifests, directory map, configuration examples, entry points, routes/commands, tests, and existing developer documentation. Use the bundled read-only inventory script when available. Skip dependencies, generated files, caches, build outputs, vendored code, and secrets.
+## Workflow
 
-2. **Trace real behavior before writing lessons.** Find the main entry point and follow important paths through the code. Identify relevant architecture, major components, data structures, persistence, external services, background jobs, errors, tests, and operational workflow as applicable. Use targeted searches and small excerpts; never dump or read every source file without a reason. For large repositories, cover the principal applications and critical user-facing workflows, not every utility file.
+### 1. Inventory the repository cheaply
 
-3. **Design a prerequisite-aware curriculum.** Begin with orientation and essential concepts, then explain components in the order a learner needs them, and finish with integrated end-to-end traces, testing/debugging, and contribution workflow where relevant. Adapt modules to the actual stack and project purpose. Do not force irrelevant topics or duplicate concepts just to increase course length.
+1. Locate the repository root, README, dependency manifests, settings/configuration, source directories, task/worker entry points, and tests.
+2. If available, run `scripts/repo_inventory.py` with the repository root to collect a compact, read-only inventory. Find the script relative to this skill directory; if Antigravity does not expose the skill path or script execution is unavailable, inspect the top-level tree and key manifests directly.
+3. Exclude generated and high-noise directories such as `.git`, `.venv`, `venv`, `node_modules`, caches, build outputs, coverage reports, and vendored dependencies.
+4. Read the root README and only enough source/config/test files to support the architecture map. Explore the most important execution path before secondary features.
+5. Do not dump whole files into the context. Search for symbols, read focused sections, and record exact file paths and symbol names.
 
-4. **Write the entire course in this run.** Do not stop after a roadmap, starter module, outline, or a few sample lessons. Create all planned modules and fully write every lesson needed to understand the main architecture and important workflows. If work is substantial, write files in small batches, track completion locally, and continue until all modules and lessons are complete. Do not leave `planned`, `TODO`, empty lesson files, or “generate this later” placeholders, except for genuine unresolved project questions recorded in `open-questions.md`.
+### 2. Build an evidence-backed mental model
 
-5. **Validate and finish.** Verify every mentioned path, symbol, setting, test, command, prerequisite, and lesson link against the local repository or guide. Check course order, progress checklists, and lesson completeness. Mark only genuinely uncertain behavior as uncertain; do not invent code behavior or claim commands/tests were run unless they were actually run.
+Identify, when present:
 
-## Required output
+- what problem the project solves and who/what calls it;
+- runtime entry points and request/task lifecycle;
+- major modules and their responsibilities;
+- data models, persistence, caches and queues;
+- external services and configuration boundaries;
+- core algorithms / business rules;
+- tests, verification and error handling;
+- one or more complete end-to-end flows.
 
-Create or update `self-learning-guide/` with these files, adapting the module count and names to the project:
+Separate confirmed facts from inferences and unknowns. Each key claim in the guide must be supported by a real path, class/function name, test, setting, or documented command. Never invent a module, command, feature, test result, or line range. If unsure, label it `Needs verification` in `open-questions.md`.
 
-- `README.md` — what the course teaches, prerequisites, numbered course map, lesson checklist, and how to use the guide.
-- `architecture-map.md` — major components and their responsibilities with verified source references.
-- `execution-flows.md` — key request, command, event, or job flows from start to finish.
-- `glossary.md` — project-specific terms, abbreviations, and concepts.
-- `progress.md` — checkboxes for every module/lesson and a short continuation note.
-- `open-questions.md` — only questions that could not be verified from available code or documentation.
-- `00-start-here/` — project purpose, setup concepts, repository map, and the first safe walkthrough.
-- Numbered module folders (`01-...`, `02-...`, etc.) with a module `README.md` and complete, ordered lesson files.
+### 3. Design the learning order
 
-For small projects, keep the guide compact. For complex or multi-service projects, include enough modules to cover the major subsystems and critical flows. Prefer a small set of complete, focused lessons over many shallow ones. The full guide need not explain every line of every file; it must teach the architecture and the code paths a learner needs to understand the project.
+Create a short dependency-aware curriculum. Start with how to navigate the project and its runtime, then move from foundations to internal components and finally end-to-end flows. Choose the number and names of parts from the actual repository; do not force a fixed number of chapters.
 
-## Lesson format
+Prefer this general sequence where the architecture supports it:
 
-Each lesson must be self-contained enough to study independently after its stated prerequisites and contain:
+1. Start here: how to use the guide, project purpose, prerequisites and safe local orientation.
+2. Project map and runtime entry points.
+3. Only the language/framework concepts needed to read this specific project.
+4. Framework request/command/task lifecycle.
+5. Core domain/data model and persistence.
+6. Retrieval, algorithms or other central processing logic.
+7. Orchestration and integration between modules.
+8. Background work, external services and configuration.
+9. Verification, errors, tests and observability/cost controls.
+10. End-to-end traces, debugging exercises and independent explanation.
 
-1. **Goal** — what the learner will understand.
-2. **Prerequisites** — specific earlier lessons or concepts.
-3. **Read** — exact local paths and symbols to inspect, and what to look for.
-4. **Do/Trace** — a small, practical exercise such as tracing a request, predicting a branch, following data, or reading a test.
-5. **Walkthrough** — explain the real code path in a logical sequence, using actual symbol names and concise excerpts only when helpful.
-6. **Check** — the expected observation or a way to verify understanding.
-7. **If stuck** — common confusion and where to look next.
-8. **Quiz and answers** — two to four focused questions with answers after the questions.
-9. **Completion check** — a clear statement of what the learner should now be able to explain or trace.
+Adjust ordering to real dependencies. Do not create generic lessons just to fill these categories. Keep modules and lessons small enough to complete in one sitting. Mark prerequisite relationships clearly.
 
-Use plain language and define jargon when first needed. Prefer real code, tests, and observed behavior over generic theory. Clearly label simplified illustrations. Never present invented examples as though they exist in the repository.
+### 4. Create the guide
 
-## Token-efficient execution
+Always create or maintain these core files:
 
-- Use the inventory script and local search tools for discovery; reserve model analysis for interpretation.
-- Inspect only the source sections needed to verify each concept and flow.
-- Reuse verified notes from the guide instead of repeatedly re-analyzing unchanged areas.
-- Keep explanations focused, avoid repeated introductions and duplicate code excerpts, and generate no giant source dumps.
-- Completeness is mandatory; token efficiency means concise lessons and targeted inspection, not omitting major modules or leaving unfinished work.
+```text
+self-learning-guide/
+├── README.md                 # entry page, course map and progress checklist
+├── architecture-map.md       # grounded map of modules and relationships
+├── execution-flows.md        # important end-to-end code paths
+├── glossary.md               # project-specific vocabulary
+├── progress.md               # completed / current / next lesson
+├── open-questions.md         # uncertain claims and investigation queue
+├── 00-start-here/
+│   └── README.md
+└── 01-.../                   # project-specific numbered modules and lessons
+```
 
-## Safety and preservation
+Create additional numbered module folders as needed, with one `README.md` per module and lesson files named consistently, for example `01.1-first-request.md`. Do not create empty folders or placeholder lessons that pretend to be complete.
 
-Documentation-only by default. Do not install dependencies, start services, run migrations, execute project code, make network calls, inspect secret values, or modify application files. You may describe safe commands the learner can choose to run, but state clearly when they have not been tested. Use setting names and example environment files, never secret values.
+**Token-efficient default (`staged`):** produce the complete course map, all module indexes, architecture map, flow map, glossary and progress file, then write complete detailed lessons for `00-start-here` and the first real learning module. Mark all later lessons as planned in module indexes; do not create empty lesson files. This makes the guide navigable immediately while allowing detailed lessons to be generated just before they are needed.
 
-If `self-learning-guide/` already exists, inspect it first. Preserve useful content and user edits, correct stale material carefully, and fill missing sections without overwriting files blindly. Do not create a duplicate nested guide if the current workspace is already the guide folder; locate its parent project or explain the target-root issue in the final report.
+If the user explicitly asks for a complete course/all lesson files, use **`full` mode**: write the detailed lessons for every planned module in bounded batches, checking every lesson against source evidence. Keep each lesson focused and avoid duplicating the same framework explanation across multiple files.
 
-## Completion report
+If the user says `continue`, `next lesson`, or names a module, read `progress.md` plus that module's files and relevant source code only, then generate/update the next required lesson. Update progress after the files are written.
 
-After creating the complete guide, give a concise report of the course structure, key flows covered, validation performed, any unresolved questions, and the first lesson to study. Do not report the work as complete while required lesson files remain unwritten.
+### 5. Follow the course style without copying the reference content
+
+Read `references/teaching-method.md` when drafting course or lesson files. Every module README should state:
+
+- why this module matters;
+- what must be understood first;
+- the real project paths/symbols involved;
+- lessons in recommended order and what each lesson helps the learner understand;
+- a completion checkpoint and where to go next.
+
+Every detailed lesson should use the project's actual code and include the sections in `templates/lesson.md`. Reinterpret `Do` as a safe reading/trace/check exercise when the learner should not change application files. Use commands only when they are supported by the repository's own documentation/configuration and clearly label optional execution steps.
+
+The guide must teach the existing repository, not ask the learner to recreate it. Exercises can ask the learner to trace a call, predict a result, find evidence, explain a design choice, or propose a test. Do not require the learner to modify production source just to complete a lesson.
+
+### 6. Validate before finishing
+
+- Check every linked relative path exists or label it as a future/planned lesson.
+- Check names of classes, functions, folders, settings, test modules and commands against the repository.
+- Ensure the sequence is coherent and prerequisites appear before dependent lessons.
+- Ensure instructions do not disclose secrets or reproduce `.env` values; refer to `.env.example` or setting names only.
+- Ensure the guide's progress checklist and module indexes agree.
+- Keep long source excerpts out of the guide. Explain behavior in your own words and link to the local file/symbol.
+- Finish with a concise summary of created/updated files, any incomplete areas, and the next lesson to study.
+
+## Token-efficiency rules
+
+- Do not read every source file. Start with inventory and follow references only for the current concept.
+- Prefer one targeted search and one focused source read over repeated broad scans.
+- Store reusable facts in `architecture-map.md`, `execution-flows.md` and lesson files; reuse them in future turns.
+- Avoid copying root README content. Summarize once and link to the source.
+- Do not generate multiple alternative curricula unless asked. Choose one coherent path and explain any uncertainty.
+- Avoid unnecessary prose, redundant summaries, repeated quizzes about the same fact, and large copied code blocks.
+- Keep `progress.md` concise so continuation uses a small context.
+
+## Important constraints
+
+The Business Management guide is a **format and teaching-method reference only**. Keep its useful structure—numbered progression, lesson map, checklist, prerequisites, practical checkpoints and predictable lesson sections—while adapting all technical content to the current repository. Do not assume the target project is Django or Python; discover its actual stack first.
