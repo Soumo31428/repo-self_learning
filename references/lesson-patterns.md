@@ -5,11 +5,12 @@ Load this reference during Phase 2 and Phase 3 when designing and writing `self-
 ## 1. Teaching Craft and Writing Rules
 
 - **Course, not encyclopedia**: Every lesson prepares the learner for the next one so they can study independently without repeatedly asking an AI what to read next.
-- **Plain English, second person ("you")**: Use short paragraphs and imperative action steps. Introduce every unfamiliar term and acronym before depending on it.
+- **Plain English, natural tone, second person ("you")**: Write like a helpful teammate explaining the repo aloud. Use short paragraphs, everyday words ("uses", "checks", "runs", "saves"), and clear imperative steps. Introduce every unfamiliar term and acronym before depending on it.
 - **Analogies with boundaries**: Use everyday analogies and small hand-worked numbers to build intuition, and briefly state where an analogy stops being accurate so simplicity never becomes inaccuracy.
 - **No dismissive filler**: Avoid vague claims like *"simple"*, *"easy"*, or *"just"*. Be direct about tricky concepts (concurrency, security, data integrity, error handling) and honest about uncertainty.
-- **Teach this repository, not generic tech**: Explain why specific files, symbols, configs, and guardrails exist in *this* codebase. Clearly distinguish real repository code from illustrative snippets and learner exercises.
-- **Anti-patterns to avoid**: Empty/placeholder lessons (`TODO`/`TBD`), generic language tutorials detached from the repo, dumping entire long files without splitting into logical pieces, line-by-line notes that only restate syntax instead of explaining *why*, commands without a working directory, fabricated outputs, or quiz answers shown right beneath each question.
+- **Show how *this* repo implements each concept**: Prefer real repo requests, payloads, helpers, and tests over standalone toy demos. For core concepts where this repo follows a specific convention or differs from typical tutorials, add a short **How this repo uses `<Concept>`** callout (usual tutorial pattern vs. this repo vs. why + exact file paths).
+- **Quote core files directly**: Give models, views, services, selectors, serializers, representative tests, and key build/CI files verbatim `<!-- source: path:start-end -->` excerpts rather than only mentioning them by path in a table. Clearly distinguish real repository code from illustrative snippets and learner exercises.
+- **Anti-patterns to avoid**: Empty/placeholder lessons (`TODO`/`TBD`), stiff formal prose, generic language tutorials detached from the repo, toy demos when a small real repo example fits, dumping entire long files without splitting into logical pieces, line-by-line notes that only restate syntax instead of explaining *why*, commands without a working directory, fabricated outputs, or quiz answers shown right beneath each question.
 
 ## 2. Directory Layout
 
@@ -132,7 +133,7 @@ Group related lines where helpful and explain *why* they exist, what would break
 
 - **`glossary.md`**: Alphabetical table `| Term | Plain-English meaning | First lesson | Repository example |` containing only terms used in the guide.
 - **`troubleshooting.md`** *(optional)*: Create when multiple lessons share recurring environment or setup errors; index symptoms to causes, fixes, and lesson links.
-- **`appendices/repository-map.md`**: Concise architecture summary listing major components, entry points, data flow, external boundaries, and verified file/line evidence.
+- **`appendices/repository-map.md`**: Concise architecture summary listing major components, entry points, data flow, external boundaries, a **Concept -> How this repo implements it** table (`Concept | Usual tutorial pattern | How this repo does it | Where to look`), and verified file/line evidence.
 - **`appendices/end-to-end-walkthrough.md`**: Traces one real user action, HTTP request, CLI command, or background job from entry point through domain logic and persistence/output, including error paths.
 
 ## 7. Sizing and Staging Matrix

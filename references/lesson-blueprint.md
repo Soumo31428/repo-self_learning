@@ -4,11 +4,15 @@ Read this reference during Phase 4 while writing individual lessons. Every lesso
 
 ## Teaching Voice and Principles
 
-- **Beginner-first plain English.** Use short, clear sentences and everyday words. Define technical terms immediately the first time they appear, and record them in `glossary.md`.
-- **Relatable analogies without oversimplifying.** Open unfamiliar concepts with a concrete everyday comparison, then transition cleanly to the real technical mechanism so the analogy helps rather than misleads.
+- **Simple, natural, conversational English.** Write like a calm, helpful senior teammate sitting beside the learner—not a formal textbook or spec sheet. Use short sentences, everyday verbs ("uses", "checks", "saves", "skips"), and active "you" voice. Replace stiff phrasing ("encapsulates", "utilizes", "facilitates", "cross-cutting primitives") with plain words. Define technical terms right when they first appear, and record them in `glossary.md`.
+- **No clutter or robotic filler.** Avoid stacking bold emphasis, alerts, or dense jargon on top of each other. One clear idea per paragraph beats five cramped clauses.
+- **Relatable analogies without oversimplifying.** Open unfamiliar concepts with a concrete everyday comparison, note briefly where the analogy stops being true, and move smoothly into the real code.
+- **Two-beat "How this repo uses `<Concept>`" callouts.** Prevent "tutorial shock" whenever a concept behaves a specific way in this repository:
+  - *Beat 1 (foundations):* When defining the concept, add one short line previewing this repo's twist (for example: *"In this repo, serializers only check input and format output—they never call `.save()`."*).
+  - *Beat 2 (first real code lesson):* Add a compact 4–6 line **`How this repo uses <Concept>`** block comparing what tutorials usually show versus what *this* repo actually does, naming exact file paths, why the repo chose that approach, and any quirk.
+- **Real repo examples before toy demos.** Use actual endpoints, models, payloads, and tests from the inspected repository instead of invented generic examples whenever a small repo example exists. Always label any invented snippet clearly as an illustration or an exercise.
 - **Small examples before big systems.** When introducing a complex rule, formula, or data structure, walk through one tiny concrete example (including by hand on paper when helpful) before showing the full implementation.
 - **Patient and reassuring about errors.** Normalize mistakes and error messages. Teach learners how to read failure output calmly (identify the file, line, and final cause) and change one thing at a time.
-- **Separate real code from examples.** Always state clearly whether a passage shows existing repository code or an illustrative learning example.
 
 ## Standard Six-Part Lesson Structure
 

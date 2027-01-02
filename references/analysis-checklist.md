@@ -8,7 +8,7 @@ Read this reference during Phase 1 before designing the guide roadmap or writing
 - Source code roots and module/package boundaries
 - Test directories and fixture folders
 - Existing documentation, design notes, architecture decision records, and diagrams
-- Build, packaging, CI/CD, and deployment directories
+- Build, packaging, ignore files (such as `.dockerignore`, `.gitignore`), CI/CD, and deployment directories
 - Generated, compiled, cache, or vendored directories to exclude from teaching (for example, dependency caches, build outputs, lockfiles beyond noting their existence)
 
 ## 2. Stack, Tooling, and Manifests
@@ -22,7 +22,7 @@ Read this reference during Phase 1 before designing the guide roadmap or writing
 ## 3. Entry Points and Execution Flow
 
 - Where execution begins (server bootstrap, CLI main, library exports, browser root, worker/cron entrypoint)
-- How configuration and environment variables are loaded and validated (names and purpose only; never record secret values)
+- How configuration, timeouts, connection pooling, security headers, and environment variables are loaded and validated (names and purpose only; never record secret values)
 - How requests, commands, messages, or user actions are routed to handlers
 - Lifecycle of one typical operation from input to output
 
@@ -32,7 +32,7 @@ Read this reference during Phase 1 before designing the guide roadmap or writing
 - Data schemas, migrations, persistence layers, or file formats
 - State management and concurrency/async patterns
 - Non-trivial algorithms, calculations, parsing rules, or transformations
-- Boundary conditions and edge cases enforced in code
+- Boundary conditions, edge cases, and unused or stub helper functions/classes enforced or left in code
 
 ## 5. Security, Errors, and Integrations
 

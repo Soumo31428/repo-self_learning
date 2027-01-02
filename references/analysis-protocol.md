@@ -34,7 +34,7 @@ Perform these steps read-only, skipping vendored, generated, and dependency dire
 9. **External boundaries**: List external APIs, databases, queues, auth providers, or third-party services by name, where they are configured, how failures are handled, and whether local runs work without them.
 10. **Build and operations**: Inspect build scripts, container definitions, CI workflows, health checks, and release steps where present, explaining only what clarifies how the system operates.
 11. **Explicit gaps**: Record components not inspected, commands not executable locally, missing services/credentials, or contradictions between docs and code.
-12. **Component-to-lesson coverage check**: Map every major component to at least one lesson or appendix before writing. If a component is intentionally deferred (e.g., staged large repository), state it explicitly.
+12. **Component-to-lesson and snippet coverage check**: Map every major component to at least one lesson or appendix before writing. Core files (entry points, models, views, services, selectors, serializers, key tests, and build/CI configs) should include at least one verbatim `<!-- source: path:start-end -->` excerpt, not just a path mention in a table. Also note unused/stub helpers, ignore files (such as `.dockerignore`), and any concept where this repo differs from textbook defaults. If a component is intentionally deferred (e.g., staged large repository), state it explicitly.
 
 ## Handling Special Cases
 
